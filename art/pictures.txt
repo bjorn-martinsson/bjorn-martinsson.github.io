@@ -1,0 +1,25 @@
+# Pictures for the Tetris background on the home page.
+#
+#   filename | caption | grid (optional, columns x rows, default 10x20)
+#
+# The first picture always plays first; the others play in a random order.
+# To add a picture: put the image in this folder, add a line here, then run
+#   python tools/build_art.py --preview
+# and check art/previews/ before committing.
+#
+# Use public-domain images (e.g. paintings by artists who died over 70 years ago, NASA photos).
+# Crop so the subject fills the frame. Wide pictures need a wider grid (e.g. 16x12),
+# so that the cells stay roughly square-ish; keep about 200 cells.
+
+mona-lisa.png | Mona Lisa, Leonardo da Vinci (c. 1503–1519)
+american-gothic.png | American Gothic, Grant Wood (1930) | 12x18
+starry-night.png | The Starry Night, Vincent van Gogh (1889) | 16x13
+eiffel-tower.png | Eiffel Tower, Paris (1889)
+statue-of-liberty.png | Statue of Liberty, New York (1886)
+big-ben.png | Big Ben, London (1859)
+sydney-opera-house.png | Sydney Opera House (1973) | 20x12
+blue-marble.png | The Blue Marble, Earth seen from space (NASA) | 14x14
+creation-of-adam.png | The Creation of Adam, Michelangelo (c. 1512) | 22x10
+great-wave.png | The Great Wave off Kanagawa, Hokusai (c. 1831) | 18x12
+# giant-rubber-duck.png is our own drawing (not a photo of the real duck)
+giant-rubber-duck.png | Giant rubber duck, Kaohsiung harbour (2013) | 14x14

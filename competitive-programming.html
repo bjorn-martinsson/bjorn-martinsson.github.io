@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competitive programming · Björn Martinsson</title>
+<meta name="description" content="Competitive programming as pajenegod: PyRival, Python and PyPy, the CPython big-integer story, blogs, problems and ICPC coaching.">
+<meta property="og:title" content="Competitive programming · Björn Martinsson">
+<meta property="og:description" content="Competitive programming as pajenegod: PyRival, Python and PyPy, the CPython big-integer story, blogs, problems and ICPC coaching.">
+<meta property="og:image" content="https://bjorn-martinsson.github.io/art/preview.png">
+<meta property="og:url" content="https://bjorn-martinsson.github.io/competitive-programming.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body style="--accent: #7fb8d8">
+<nav class="nav">
+  <a href="index.html">Home</a>
+  <a href="competitive-programming.html">Competitive programming</a>
+  <a href="math.html">Math &amp; teaching</a>
+  <a href="projects.html">Projects</a>
+  <a href="rocket-jumping.html">Rocket jumping</a>
+  <a class="gh" href="https://github.com/bjorn-martinsson/bjorn-martinsson.github.io" aria-label="Source code of this website on GitHub" title="Source code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</nav>
+<main>
+<div class="col">
+    <div class="card">
+      <p class="label">Competitive programming</p>
+      <h1>Pajenegod</h1>
+      <p class="lede">In the competitive programming world, on <a href="https://codeforces.com/profile/pajenegod">Codeforces</a> and Discord, I am known as pajenegod.</p>
+      <p>Fun fact: my first competitive programming contest ever was the Google Code Jam qualifier in 2015, which a friend had recommended to me. I wrote my solutions in MATLAB, the language I knew best at the time, and for one of the problems I even had to implement my own big integers, since MATLAB's doubles didn't cut it. My friend definitely didn't expect anyone to show up to a programming competition with MATLAB, and when he saw what I had done, he had a really good laugh =) It was definitely the wrong tool for the task. The same friend then introduced me to Python, back when hardly anyone used it in competitive programming, and I have competed in Python ever since. Some years later I became <a href="https://codeforces.com/blog/entry/76507">the first to reach Grandmaster on Codeforces using Python</a>.</p>
+      <p>Basically everyone in competitive programming uses C++. I know C++ well too, and I could definitely do pretty well with it, but it wouldn't be as fun. Solving problems in Python is more of a self-imposed challenge that I really like: it forces me to find nice, smart solutions instead of more or less brute-forcing them, for example with extra log factors compared to what is possible.</p>
+      <p>I really like maths, problem solving, thinking about algorithms and code golfing. Most of all, I love crisp code that looks simple and runs fast.</p>
+      <p class="small">To the side, you can see animations of classic algorithms. The name of each algorithm only appears when its animation finishes.</p>
+    </div>
+    <div class="card">
+      <h2>Python and PyRival</h2>
+      <p>A lot of my implementations have ended up in the code library <a href="https://github.com/cheran-senthil/PyRival">PyRival</a>, for example <a href="https://github.com/cheran-senthil/PyRival/blob/master/pyrival/misc/bootstrap.py">bootstrap</a>, my invention that lets you do deep recursion in Python. Normally people simply raise <code>sys.setrecursionlimit</code> to do deep recursion, which looks simple but is really a can of worms. Raising the limit does not give Python a bigger stack, so deep recursion can still crash the program. People work around that, for example by running the code in a new thread with a bigger stack, but whether it works still depends on your computer, and on whether you use CPython or PyPy. Bootstrap avoids all of that mess.</p>
+      <p>A fun fact: PyRival started out as a Python alternative to <a href="https://github.com/kth-competitive-programming/kactl">KACTL</a>, the well-known C++ library that I have also been involved in, and code has travelled both ways. KACTL's <a href="https://github.com/kth-competitive-programming/kactl/blob/main/content/graph/LCA.h">LCA</a>, for instance, started as a translation of <a href="https://github.com/cheran-senthil/PyRival/blob/master/pyrival/graphs/lca.py">PyRival's</a>.</p>
+      <p>Recently I turned PyRival into a <a href="https://github.com/cheran-senthil/PyRival/pull/121">team reference document for ICPC</a>. I highly recommend anyone competing in Python to take a look at it.</p>
+    </div>
+    <div class="card" id="cpython">
+      <h2>My name is probably on your computer</h2>
+      <p>In 2022 a security fix put a limit on how many digits Python will convert between <code>str</code> and <code>int</code>, because the conversion takes quadratic time and could be abused to slow servers down (<a href="https://github.com/python/cpython/issues/95778">issue 95778</a>). It was a controversial change. To someone who thinks about time complexity every day, slow conversion was no surprise: CPython had simply never taken in the faster algorithms.</p>
+      <p>To me it looked like the perfect moment to fix the cause instead. Led by <a href="https://en.wikipedia.org/wiki/Tim_Peters_(software_engineer)">Tim Peters</a>, a group of us, algorithm people who wanted the best for Python's future, reduced <code>str</code> → <code>int</code>, <code>int</code> → <code>str</code> and integer division to multiplication (<a href="https://github.com/python/cpython/issues/90716">discussion</a>, <a href="https://github.com/python/cpython/pull/96673">pull request</a>). My part was <code>str</code> → <code>int</code>, which needs fast multiplication in base 2, something Python's integers already have. Tim did <code>int</code> → <code>str</code>, which needs it in base 10, using the <code>decimal</code> module.</p>
+      <p>The heavy lifting is then multiplication, which Python does for big integers with the Karatsuba algorithm, implemented in C. So <code>str</code> → <code>int</code> and division went from O(n<sup>2</sup>) to O(n<sup>1.58</sup>), and <code>int</code> → <code>str</code>, which runs on the <code>decimal</code> module's FFT-based multiplication, got even faster. Since the new code is just a thin layer on top of the multiplication, Tim argued it was better kept in Python. It became <code>Lib/_pylong.py</code>, added to CPython in version 3.12. Tim always signed his algorithms with his name, and we followed his lead (I was also credited for spotting a performance bug in an edge case). Because it is a Python file, it ships as source code with every recent Python installation, comments and all. That is why my name probably appears (twice) on your computer.</p>
+      <p>What I hope for next is a properly fast multiplication algorithm for Python's big integers. Ironically, the niche <code>decimal</code> module already uses an FFT-based multiplication algorithm, so it multiplies huge numbers much faster than the built-in integers (in base 2) that everyone uses. Since so much now goes through multiplication, almost all big-integer arithmetic would become fast in one go. With today's AI tools that should be within reach, ideally as a provably correct FFT multiplication.</p>
+    </div>
+    <div class="card">
+      <h2>PyPy</h2>
+      <p>For contests I mostly use PyPy rather than CPython. I am not a PyPy developer, but every so often I open an issue when I find a bug or something unexpectedly slow (<a href="https://github.com/pypy/pypy/issues/3288">#3288</a>, <a href="https://github.com/pypy/pypy/issues/3297">#3297</a>, <a href="https://github.com/pypy/pypy/issues/3373">#3373</a>, <a href="https://github.com/pypy/pypy/issues/3545">#3545</a>, <a href="https://github.com/pypy/pypy/issues/3629">#3629</a>, <a href="https://github.com/pypy/pypy/issues/3724">#3724</a>, <a href="https://github.com/pypy/pypy/issues/3743">#3743</a>, <a href="https://github.com/pypy/pypy/issues/3794">#3794</a>, <a href="https://github.com/pypy/pypy/issues/3804">#3804</a>, <a href="https://github.com/pypy/pypy/issues/3918">#3918</a>, <a href="https://github.com/pypy/pypy/issues/3972">#3972</a>, <a href="https://github.com/pypy/pypy/issues/4030">#4030</a>). I am also credited for two algorithmic speedups inside PyPy, to <a href="https://github.com/pypy/pypy/pull/5322"><code>int.bit_count</code></a> and <a href="https://github.com/pypy/pypy/pull/5323"><code>int.bit_length</code></a>. My <code>str</code> → <code>int</code> algorithm from CPython <a href="https://github.com/pypy/pypy/commit/38285d143945e90e89415c4aece951f5febd325b">was also added to PyPy</a>, but since PyPy is written in RPython, my name gets compiled away.</p>
+      <p>I am very thankful to the PyPy developers. It has its quirks now and then, but it is a wonderful tool, and it has changed how people compete. When I started in 2016, Python was a niche pick next to C++. Today it is comparable and pretty widespread. At NWERC 2026, where Python 3 means PyPy3, the submissions looked like this:</p>
+      <figure class="langchart" aria-label="Submissions per verdict at NWERC 2026, C++ versus Python 3">
+        <div class="lc-legend"><span><i class="cpp"></i>C++</span><span><i class="py"></i>Python 3</span></div>
+        <div class="lc-row"><span class="lc-label">correct</span><div class="lc-bars">
+          <div class="lc-bar cpp" style="width:98.8%" title="C++, correct: about 415"><span>415</span></div>
+          <div class="lc-bar py" style="width:32.9%" title="Python 3, correct: about 138"><span>138</span></div></div></div>
+        <div class="lc-row"><span class="lc-label">wrong answer</span><div class="lc-bars">
+          <div class="lc-bar cpp" style="width:100.0%" title="C++, wrong answer: about 420"><span>420</span></div>
+          <div class="lc-bar py" style="width:44.0%" title="Python 3, wrong answer: about 185"><span>185</span></div></div></div>
+        <div class="lc-row"><span class="lc-label">time limit</span><div class="lc-bars">
+          <div class="lc-bar cpp" style="width:19.0%" title="C++, time limit: about 80"><span>80</span></div>
+          <div class="lc-bar py" style="width:28.1%" title="Python 3, time limit: about 118"><span>118</span></div></div></div>
+        <div class="lc-row"><span class="lc-label">run error</span><div class="lc-bars">
+          <div class="lc-bar cpp" style="width:10.7%" title="C++, run error: about 45"><span>45</span></div>
+          <div class="lc-bar py" style="width:4.8%" title="Python 3, run error: about 20"><span>20</span></div></div></div>
+        <div class="lc-row"><span class="lc-label">pending</span><div class="lc-bars">
+          <div class="lc-bar cpp" style="width:89.3%" title="C++, pending: about 375"><span>375</span></div>
+          <div class="lc-bar py" style="width:83.3%" title="Python 3, pending: about 350"><span>350</span></div></div></div>
+        <figcaption>Submissions at NWERC 2026 by verdict, read off the language-stats slide shown at the contest (approximate). Java had about 40 submissions; C and Kotlin almost none. Python even wins one category: time limit exceeded.</figcaption>
+      </figure>
+    </div>
+    <div class="card">
+      <h2>Blogs</h2>
+      <p>Some blogs I have written on Codeforces. They should be an interesting read:</p>
+      <ul class="list compact">
+        <li><a href="https://codeforces.com/blog/entry/135239">Tutorial: The fastest tree algorithm, the XOR Linked Tree</a></li>
+        <li><a href="https://codeforces.com/blog/entry/126654">Slowdown bug affecting C++ (64 bit) on Codeforces</a></li>
+        <li><a href="https://codeforces.com/blog/entry/125018">Shallowest Decomposition Tree</a></li>
+        <li><a href="https://codeforces.com/blog/entry/124286">The Ultimate Reroot Template</a></li>
+        <li><a href="https://codeforces.com/blog/entry/117947">Tutorial: A simple O(n log n) polynomial multiplication algorithm</a></li>
+        <li><a href="https://codeforces.com/blog/entry/106983">Introducing the imaginary cyclic convolution, speeding up convolution by a factor of 2</a></li>
+        <li><a href="https://codeforces.com/blog/entry/103374">Montgomery Multiplication Explained (Fast Modular Multiplication)</a></li>
+        <li><a href="https://codeforces.com/blog/entry/78161">Explanation to weird/strange floating point behaviour in C++</a></li>
+      </ul>
+    </div>
+    <div class="grid">
+    <div class="card">
+      <h2>Problems and contests</h2>
+      <p>Here are <a href="https://open.kattis.com/problem-authors/Bj%C3%B6rn%20Martinsson">the problems I have created</a>. I ran KTH Challenge in 2021, 2022, 2025 and 2026, and for many years I have tested contests for NCPC and Codeforces.</p>
+    </div>
+    <div class="card">
+      <h2>Coaching</h2>
+      <p>From 2021 to the end of 2025 I led KTH's competitive programming activities, with weekly trainings, and coached KTH's ICPC teams, including a 13th place at the World Finals in Dhaka (2022). In 2024 I co-founded the KTH Algorithm Club, where I am still active, and I still coach KTH's teams at NWERC: 4 teams (12 people) in 2025 and 3 teams (9 people) in 2026.</p>
+    </div>
+    </div>
+    <div class="card">
+      <h2>Contest highlights</h2>
+      <p>I don't compete that much. I was never part of IOI or IMO, and my NWERC years (2016 and 2017) were when I was just starting out. Some highlights:</p>
+      <ul class="list compact">
+        <li>1st place in the Lovable × Google Challenge 2025, at Google's Stockholm office</li>
+        <li>Finalist in Google Hash Code 2018, Dublin</li>
+        <li>Many top-200 placements in Google Code Jam and Meta Hacker Cup</li>
+      </ul>
+    </div>
+  </div>
+  <p class="footnote">This website: my ideas and design, with the code written with help from Claude, an AI assistant.</p>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/bg/algorithms.js"></script>
+</body>
+</html>

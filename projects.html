@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Björn Martinsson</title>
+<meta name="description" content="Projects: a physics-based vision simulator, Tetris art, and more.">
+<meta property="og:title" content="Projects · Björn Martinsson">
+<meta property="og:description" content="Projects: a physics-based vision simulator, Tetris art, and more.">
+<meta property="og:image" content="https://bjorn-martinsson.github.io/art/preview.png">
+<meta property="og:url" content="https://bjorn-martinsson.github.io/projects.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body style="--accent: #9cc58a">
+<nav class="nav">
+  <a href="index.html">Home</a>
+  <a href="competitive-programming.html">Competitive programming</a>
+  <a href="math.html">Math &amp; teaching</a>
+  <a href="projects.html">Projects</a>
+  <a href="rocket-jumping.html">Rocket jumping</a>
+  <a class="gh" href="https://github.com/bjorn-martinsson/bjorn-martinsson.github.io" aria-label="Source code of this website on GitHub" title="Source code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</nav>
+<main>
+<div class="col">
+    <div class="card">
+      <p class="label">Projects</p>
+      <h1>Things I have built</h1>
+      <p class="lede">Each project says how it was made: by hand, with AI, or a mix of both.</p>
+    </div>
+    <div class="card">
+      <h2>PhysicsOfSight <span class="tag mixed">Part AI</span></h2>
+      <p>What do eyes with refractive errors actually see? PhysicsOfSight works it out from the physics of light: the blur comes from a point-spread function computed with FFTs from the pupil and the eye's focus error, not from a blur filter. Near- and far-sightedness, astigmatism, ageing eyes, squinting, night vision and glasses are all included.</p>
+      <p class="phone-only"><b>Play the glasses game:</b> press fullscreen in the menu at the top.</p>
+      <ul class="links"><li><a href="https://bjorn-martinsson.github.io/PhysicsOfSight/">Open the full simulator</a></li><li><a href="https://github.com/bjorn-martinsson/PhysicsOfSight">GitHub</a></li></ul>
+      <p class="made">How it was made: the physics and the original simulation script are mine; the website, the Python package and the write-up were written with Claude, from my prompts and code.</p>
+    </div>
+    <div class="card">
+      <h2>PyRival <span class="tag">No AI</span></h2>
+      <p><a href="https://github.com/cheran-senthil/PyRival">PyRival</a> is a library of algorithms and data structures for competitive programming in Python. A lot of my implementations are in it, and recently I turned it into a <a href="https://github.com/cheran-senthil/PyRival/pull/121">team reference document for ICPC</a>.</p>
+      <p class="made">How it was made: mainly without AI, though there is no rule against using it in the future.</p>
+    </div>
+    <div class="card">
+      <h2>Valve's Source engine physics, in Python <span class="tag">No AI</span></h2>
+      <p>I dug through the physics code of Valve's Source 1 engine (the <a href="https://github.com/valvesoftware/source-sdk-2013">Source SDK 2013</a>) and translated it into Python. The goal was not to mimic every detail: the original C++ is messy and spread over many files, so I wanted something more like a flow chart of what actually happens.</p>
+      <p>I really like the Source games, TF2 most of all, and I wanted to understand why things in TF2 work the way they do. Writing it taught me how the engine works, and the Python version is much easier to read than the original. <a href="https://github.com/bjorn-martinsson/TF2Simulator">TF2Simulator on GitHub</a></p>
+      <p class="made">How it was made: written entirely by hand, without AI.</p>
+    </div>
+    <div class="card">
+      <h2>Fancy BCheck <span class="tag mixed">Part AI</span></h2>
+      <p>Built on my Python port of the Source engine, Fancy BCheck is a kind of TAS tool for TF2. It simulates huge numbers of scenarios very quickly to find low input strategies (LIS): tricks that a human can actually perform.</p>
+      <p>The website makes gigabytes of strategies searchable, while being hosted on GitHub Pages, which limits what you can do a lot. That took some clever work and was a fun challenge.</p>
+      <ul class="links"><li><a href="https://bjorn-martinsson.github.io/Fancy-BCheck/">Open Fancy BCheck</a></li><li><a href="https://github.com/bjorn-martinsson/Fancy-BCheck">GitHub</a></li></ul>
+      <p class="made">How it was made: the tool itself is written by hand. For the website I had some AI help with the JavaScript, but most of it is my own work.</p>
+    </div>
+    <div class="card">
+      <h2>Python to VMT compiler <span class="tag mixed">Part AI</span></h2>
+      <p>VMT is a tiny scripting language that the Source games use for very basic scripts. It has no loops and no if statements, just basic arithmetic and <code>a = b if c &lt; d else e</code>. Not even a square root is built in. Yet people making HUDs for the game have to write their code in it, which has always been a pain.</p>
+      <p>My compiler takes a Python script with if statements and (non-recursive) function calls and translates it into VMT. A fun twist: towards the end, Claude found a new way to compute square roots efficiently in this limited language. It is a pretty cool trick, and I might write a blog about it some day. <a href="https://github.com/bjorn-martinsson/python-to-VMT-compiler/blob/main/sqrt_function_stuff/claude_method.py">The square root method</a></p>
+      <ul class="links"><li><a href="https://github.com/bjorn-martinsson/python-to-VMT-compiler">GitHub</a></li></ul>
+      <p class="made">How it was made: mostly written by hand. Towards the end I used AI to fix bugs and add the final features.</p>
+    </div>
+    <div class="card">
+      <h2>Tetris art <span class="tag ai">AI-assisted</span></h2>
+      <p>Give it any picture, and it finds the mathematically optimal way to build it from Tetris pieces of a single colour each. Then it plays the game of Tetris that builds the picture. It is also what draws the background of my home page. <a href="how-it-works.html">How it works</a></p>
+      <p>It was inspired by an art form that Tim Rowett has shown off on his YouTube channel <a href="https://www.youtube.com/channel/UCnmgSO_4g6QcRzy0yFeglyA">Grand Illusions</a>, which he calls <i>distant viewing</i>. A picture is made of a coarse mosaic of coloured squares. Up close it looks like random squares, but from a distance a famous painting appears. What I really like about it is that once you see it, you really see it. Tim has shown it off at least twice, in <a href="https://youtu.be/qKgeaYDgKH8?t=469">this video</a> and in <a href="https://youtu.be/CubB6lk3DRw?t=302">this one</a>. So I was thinking: maybe this would look really cool if the mosaic had to be made of Tetris pieces.</p>
+      <ul class="links"><li><a href="https://github.com/bjorn-martinsson/TetrisArt">GitHub</a></li><li><a href="https://bjorn-martinsson.github.io/TetrisArt/examples/output/">Live demo</a></li></ul>
+      <p class="made">How it was made: the idea and the optimisation problem are mine; the code was written with Claude. The pictures are not AI art, though: each one is simply the optimal solution of a least-squares problem.</p>
+    </div>
+  </div>
+  <p class="footnote">This website: my ideas and design, with the code written with help from Claude, an AI assistant.</p>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/sight/physics.js"></script>
+<script src="assets/sight/worker.js"></script>
+<script src="assets/sight/targets.js"></script>
+<script src="assets/bg/hybrid_photo.js"></script>
+<script src="assets/bg/sight_targets.js"></script>
+<script src="assets/bg/sight.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket jumping · Björn Martinsson</title>
+<meta name="description" content="Rocket jumping in TF2: new strats, the Fancy BCheck bounce checker, heighto, and fixing a Source engine movement bug.">
+<meta property="og:title" content="Rocket jumping · Björn Martinsson">
+<meta property="og:description" content="Rocket jumping in TF2: new strats, the Fancy BCheck bounce checker, heighto, and fixing a Source engine movement bug.">
+<meta property="og:image" content="https://bjorn-martinsson.github.io/art/preview.png">
+<meta property="og:url" content="https://bjorn-martinsson.github.io/rocket-jumping.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body style="--accent: #d98c5a">
+<nav class="nav">
+  <a href="index.html">Home</a>
+  <a href="competitive-programming.html">Competitive programming</a>
+  <a href="math.html">Math &amp; teaching</a>
+  <a href="projects.html">Projects</a>
+  <a href="rocket-jumping.html">Rocket jumping</a>
+  <a class="gh" href="https://github.com/bjorn-martinsson/bjorn-martinsson.github.io" aria-label="Source code of this website on GitHub" title="Source code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</nav>
+<main>
+<div class="col">
+    <div class="card">
+      <p class="label">Rocket jumping</p>
+      <h1>Rocket jumping in TF2</h1>
+      <p class="lede">In Team Fortress 2 you can shoot rockets at your own feet to launch yourself into the air. Rocket jumping turns that into a sport of its own, with maps full of jumps that test precision, physics and creativity.</p>
+      <p>I am a rocket jumper, and have been for many years. In jumping, people who hunt for cheese (unintended ways to beat jumps) are called rats, and I am definitely a rat. What I enjoy most is coming up with new ideas and strategies, trying to reach what was never meant to be possible. It is a puzzle that just keeps on giving, and new strategies are my specialty.</p>
+      <p class="cta-row"><a class="cta" href="https://bjorn-martinsson.github.io/Fancy-BCheck/">Open Fancy BCheck, the bounce checker →</a></p>
+      <p>To see what rocket jumping looks like at the top level, watch <a href="https://www.youtube.com/watch?v=guwRojSo_kc">The Best Rocket Jumping World Records of 2025</a> by ixam. The last clip, the best run of 2025, uses many of my coolest strats. My favourite is <a href="https://www.youtube.com/watch?v=guwRojSo_kc&amp;t=1530s">the stairs jump at 25:30</a>.</p>
+    </div>
+    <div class="card">
+      <h2>Fancy BCheck, the bounce checker <span class="tag mixed">Part AI</span></h2>
+      <p>Built on my Python port of the Source engine, Fancy BCheck is a kind of TAS tool for TF2. It simulates huge numbers of scenarios very quickly to find low input strategies (LIS): tricks that a human can actually perform.</p>
+      <p>The website makes gigabytes of strategies searchable, while being hosted on GitHub Pages, which limits what you can do a lot. That took some clever work and was a fun challenge.</p>
+      <ul class="links"><li><a href="https://bjorn-martinsson.github.io/Fancy-BCheck/">Open Fancy BCheck</a></li><li><a href="https://github.com/bjorn-martinsson/Fancy-BCheck">GitHub</a></li></ul>
+      <p class="made">How it was made: the tool itself is written by hand. For the website I had some AI help with the JavaScript, but most of it is my own work.</p>
+    </div>
+    <div class="card">
+      <h2>My strat videos</h2>
+      <ul class="list">
+        <li><a href="https://www.youtube.com/watch?v=fNyhe0Aiyb8">jump_hanami prelast tutorial</a><span class="meta">My take on a very iconic jump, which has become the standard way to do it for a lot of people. The video shows two strats, both viable; the second one is completely my own.</span></li>
+        <li><a href="https://www.youtube.com/watch?v=SzBpPjvwpow">jump_gaylord bonus 2 cheese (+ new WR)</a><span class="meta">My first world record. People have spent a stupidly long time trying to beat this bonus, and for many years it was believed to be impossible to cheese, until some pen-and-paper calculations showed me a way. It is an advanced technique, but it makes the bonus a lot easier than intended.</span></li>
+        <li><a href="https://www.youtube.com/watch?v=YN3xM6QZA5M">jump_hanami last cheese</a><span class="meta">My craziest find: the last jump of one of the hardest maps turned out to be trivial to cheese, and nobody had thought of it in the 9 years the map had been out. People thought I was lying at first. Everyone knows it now, so this one is mostly history.</span></li>
+        <li><a href="https://www.youtube.com/watch?v=r0vA8N6U7ZU">jump_hanami jump 14 cheese</a><span class="meta">A super useful cheese that I came up with together with vice, while we were both thinking about how to cheese the jump. It looks obvious in hindsight, but nobody had done it before. The video is also the first time I showed it to the current WR holder.</span></li>
+        <li><a href="https://www.youtube.com/watch?v=bWFxOyIJ7ys">jump_rickoconnell lvl 8 strat</a><span class="meta">On a map that used to be known as the hardest rocket jumping map, this trick turns a difficult jump into a pretty easy one. Practically everyone uses it now.</span></li>
+        <li><a href="https://www.youtube.com/watch?v=0hYXxXYaxF8">jump_sinister prelast cheese</a><span class="meta">A strat I first realised might be possible using a Python script, and the WR uses it today. I thought it would be easier than the intended strat; it turned out to be really hard, so cool, but I don't recommend it.</span></li>
+        <li><a href="https://www.youtube.com/watch?v=etTSYyMWzbQ">jump_spectre prelast cheese</a><span class="meta">Something TASers couldn't pull off. Probably useful for anyone running the map, although the jump isn't that hard without it.</span></li>
+        <li><a href="https://www.youtube.com/watch?v=ekYOsf5R6Vk">jump_escape level 12 very easy strat</a><span class="meta">Shows off what later became known as a fully automatic bounce, a really cool technique, even though this jump is easy enough that most people don't need it.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Heighto</h2>
+      <p>I invented heighto, an alternative to speedo that tells you how high your current jump will go. It started in <a href="https://github.com/bakapear/hudmods/tree/main/heighto">bakapear's hudmods</a>, and nowadays most people get it through <a href="https://tf2huds.dev/hud/jumphud">jumphud</a>.</p>
+      <p>Heighto isn't without its flaws: it is really hard to code within the limits of VMT. A better heighto is in the works, as a long-term project of mine.</p>
+    </div>
+    <div class="card">
+      <h2>A movement bug in the Source engine</h2>
+      <p>The Source 1 engine has a bug that makes movement slightly random: drawing the screen disturbs the system that accelerates the player. It has always been a pain to deal with. I reported it in <a href="https://github.com/ValveSoftware/Source-1-Games/issues/8045">an issue</a> and made two pull requests that fix it (<a href="https://github.com/ValveSoftware/source-sdk-2013/pull/1949">#1949</a>, <a href="https://github.com/ValveSoftware/source-sdk-2013/pull/1950">#1950</a>). I really hope they get merged one day.</p>
+      <p>Until then, there is a workaround that I call <b>inverted input</b>. Start by holding all four movement keys (W, A, S and D) at once, which gives no movement. To move forward, release S. Since the movement starts from a key release rather than a key press, the bug never kicks in, and the game applies full acceleration immediately. Doing that by hand is impractical, but a bind automates it:</p>
+      <pre><code>alias +myforward "-back";
+alias -myforward "+back";
+alias +myleft "-moveright";
+alias -myleft "+moveright";
+alias +myback "-forward";
+alias -myback "+forward";
+alias +myright "-moveleft";
+alias -myright "+moveleft";
+
+bind w +myforward;
+bind a +myleft;
+bind s +myback;
+bind d +myright;</code></pre>
+      <p>This bind has been in active use in the TF2 jumping community ever since I introduced it in August 2025.</p>
+    </div>
+    <div class="card">
+      <h2>Valve's Source engine physics, in Python <span class="tag">No AI</span></h2>
+      <p>I dug through the physics code of Valve's Source 1 engine (the <a href="https://github.com/valvesoftware/source-sdk-2013">Source SDK 2013</a>) and translated it into Python. The goal was not to mimic every detail: the original C++ is messy and spread over many files, so I wanted something more like a flow chart of what actually happens.</p>
+      <p>I really like the Source games, TF2 most of all, and I wanted to understand why things in TF2 work the way they do. Writing it taught me how the engine works, and the Python version is much easier to read than the original. <a href="https://github.com/bjorn-martinsson/TF2Simulator">TF2Simulator on GitHub</a></p>
+      <p class="made">How it was made: written entirely by hand, without AI.</p>
+    </div>
+    <div class="card">
+      <h2>Python to VMT compiler <span class="tag mixed">Part AI</span></h2>
+      <p>VMT is a tiny scripting language that the Source games use for very basic scripts. It has no loops and no if statements, just basic arithmetic and <code>a = b if c &lt; d else e</code>. Not even a square root is built in. Yet people making HUDs for the game have to write their code in it, which has always been a pain.</p>
+      <p>My compiler takes a Python script with if statements and (non-recursive) function calls and translates it into VMT. A fun twist: towards the end, Claude found a new way to compute square roots efficiently in this limited language. It is a pretty cool trick, and I might write a blog about it some day. <a href="https://github.com/bjorn-martinsson/python-to-VMT-compiler/blob/main/sqrt_function_stuff/claude_method.py">The square root method</a></p>
+      <ul class="links"><li><a href="https://github.com/bjorn-martinsson/python-to-VMT-compiler">GitHub</a></li></ul>
+      <p class="made">How it was made: mostly written by hand. Towards the end I used AI to fix bugs and add the final features.</p>
+    </div>
+  </div>
+  <p class="footnote">This website: my ideas and design, with the code written with help from Claude, an AI assistant.</p>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/bg/trajectories.js"></script>
+</body>
+</html>

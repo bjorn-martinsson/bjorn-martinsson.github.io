@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math & teaching · Björn Martinsson</title>
+<meta name="description" content="Research in mathematics and theoretical computer science, papers, and teaching.">
+<meta property="og:title" content="Math & teaching · Björn Martinsson">
+<meta property="og:description" content="Research in mathematics and theoretical computer science, papers, and teaching.">
+<meta property="og:image" content="https://bjorn-martinsson.github.io/art/preview.png">
+<meta property="og:url" content="https://bjorn-martinsson.github.io/math.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap">
+</head>
+<body style="--accent: #d9b26a">
+<nav class="nav">
+  <a href="index.html">Home</a>
+  <a href="competitive-programming.html">Competitive programming</a>
+  <a href="math.html">Math &amp; teaching</a>
+  <a href="projects.html">Projects</a>
+  <a href="rocket-jumping.html">Rocket jumping</a>
+  <a class="gh" href="https://github.com/bjorn-martinsson/bjorn-martinsson.github.io" aria-label="Source code of this website on GitHub" title="Source code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</nav>
+<main>
+<div class="col">
+    <div class="card">
+      <p class="label">Math &amp; teaching</p>
+      <h1>Research</h1>
+      <p class="lede">PhD studies in pure mathematics: a licentiate, all the PhD coursework, and three published papers.</p>
+      <p>I have always been a mix of a mathematician and a theoretical computer scientist. I was a PhD student in pure mathematics at KTH's mathematics department, with one supervisor from mathematics and one from theoretical computer science. Almost all the courses I took, in my master's and as a PhD student, were in mathematics, and the requirements for my degree are those of pure mathematics. And although I took few algorithms courses myself, I have taught a lot of them; that is how it often goes in theoretical computer science.</p>
+      <p>My research, on the other hand, is purely theoretical computer science: approximation algorithms and hardness of approximation. For hard optimisation problems, how close to the best answer can an efficient algorithm get, and when is getting any closer itself NP-hard? I was supervised by Johan Håstad and Per Austrin.</p>
+      <h3>Licentiate thesis</h3>
+      <p><a href="https://urn.kb.se/resolve?urn=urn:nbn:se:kth:diva-368868"><i>Approximability and inapproximability of fundamental problems</i></a>, KTH, defended in September 2025. Opponent: Jakub Opršal.</p>
+      <h3>Papers</h3>
+      <ul class="list">
+        <li><a href="https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2024.11">On the NP-Hardness Approximation Curve for Max-2Lin(2)</a>
+          <span class="meta">Björn Martinsson · APPROX 2024</span>
+          <span class="meta">How hard is it to approximate Max-2Lin(2), a close relative of Max-Cut? New NP-hardness results, built by boosting small gadgets into better and better ones.</span></li>
+        <li><a href="https://arxiv.org/abs/2404.19556">A logarithmic approximation of linearly ordered colourings</a>
+          <span class="meta">Johan Håstad, Björn Martinsson, Tamio-Vesa Nakajima, Stanislav Živný · APPROX 2024; journal version accepted to Theory of Computing as one of the selected papers from APPROX, awaiting publication</span>
+          <span class="meta">Two simple algorithms that find linearly ordered colourings of 3-uniform hypergraphs with O(log n) colours, an exponential improvement on earlier methods.</span></li>
+        <li><a href="https://eccc.weizmann.ac.il/report/2025/082/">On the Usefulness of Promises</a>
+          <span class="meta">Per Austrin, Johan Håstad, Björn Martinsson · SODA 2026; a journal version for ACM Transactions on Computation Theory is in progress</span>
+          <span class="meta">Introduces promise-useful and promise-useless predicates for promise constraint satisfaction problems, and classifies all predicates of arity at most 4.</span></li>
+      </ul>
+      <h3>Before that</h3>
+      <p>I studied Engineering Physics (Teknisk fysik) at Chalmers, with a master's in <a href="https://www.chalmers.se/en/education/find-masters-programme/specialisations/mathematics-statistics-and-data-science-engineering-and-computational-mathematics/">Engineering and Computational Mathematics</a>, which gives the Swedish engineering degree <i>civilingenjör</i>.</p>
+      <p>My <a href="https://hdl.handle.net/20.500.12380/300583">master's thesis</a> was really about <a href="https://en.wikipedia.org/wiki/Speedrunning">speedrunning</a>: when should a speedrunner give up on a run and restart? We studied this for a coin game first introduced by Ron Rivest (the R in <a href="https://en.wikipedia.org/wiki/RSA_cryptosystem">RSA</a>), where we found new strategies and proved them to be within a constant factor of optimal. A really good rule turned out to be: restart exactly when the probability of beating the record has dropped to half of what it was at the start (half is arbitrary). Thanks to the Markov property, a run that would have beaten the world record then gets restarted with probability at most 50%. I think today's speedrunners could make use of this.</p>
+    </div>
+    <div class="card">
+      <h2>Teaching</h2>
+      <p>I love explaining things, and I have taught at KTH for many years, in mathematics as well as in algorithms. Courses I have taught include:</p>
+      <ul class="list compact">
+        <li>Advanced Algorithms (DD2440), master's level</li>
+        <li>Algorithms and Complexity (DD2350 / DD2352)</li>
+        <li>Discrete Mathematics (SF1662)</li>
+        <li>Mathematics, Basic Course (SF1671)</li>
+        <li>KTH's weekly competitive programming trainings, 2021–2025</li>
+      </ul>
+      <p class="small" style="margin-top:.8rem">Before KTH, I was a teaching assistant (amanuens) at Chalmers, where I received the Golden Seed pedagogical award in 2018.</p>
+    </div>
+    <div class="card">
+      <h2>Research and AI</h2>
+      <p>I did all of my research without AI. During my time at KTH, AI was mostly something students used to cheat on their homework. Since then, things have changed scarily fast. Especially since October 2026, it has become practically impossible to do research without AI assistance: the models are extremely smart, and above all incredibly fast. No human could ever hope to match that.</p>
+      <p>One of my research topics was what happens if the Unique Games Conjecture is false. In October 2026, an AI model from OpenAI proved that it is true. That made a lot of my research, and a paper I was working on, obsolete.</p>
+      <p>I am not happy about this development. I think AI is destroying what makes mathematics fun and interesting. At the same time, I find it inevitable, and I don't think people or companies should be blamed for publishing AI results; it is just the way it is. Unfortunately, I don't really see a future for research in mathematics or theoretical computer science.</p>
+      <h3>God, von Neumann and the Riemann hypothesis</h3>
+      <p>A fun fact: decades ago, the late Swedish mathematician Lars Gårding (1919–2014) wrote <a href="https://www.degruyterbrill.com/document/doi/10.1515/dmvm-2004-0067/html">a short play</a> in which John von Neumann meets God and asks whether the Riemann hypothesis is true. God says yes, but that he sees the proof in a single glance, and translating it into English would take far too long. Von Neumann is furious and keeps demanding the proof. I first heard about the play from <a href="https://www.youtube.com/watch?v=ZAzWPE9CItg&amp;t=4815s">Ankur Moitra</a>.</p>
+      <p>That is almost exactly where we are today, with <a href="https://alpo.ge/remark.pdf">the AI proof of the Riemann hypothesis</a> from November 2026. But unlike Gårding's God, the computer can actually convince us that it is right: the proof is checkable in Lean, a programming language for verifying proofs. Today, von Neumann could have verified the proof on his own computer and convinced himself that it is correct. We have come to the point where AI surpasses what we once imagined God to be capable of.</p>
+      <p>Speaking of the AI proof of the Riemann hypothesis, here is <a href="https://www.youtube.com/watch?v=P5BYATLPWZ4">a funny clip</a> that got popular around the time the proof was first revealed.</p>
+    </div>
+    <div class="card">
+      <h2>Guess the theorem</h2>
+      <p>Behind this page, proofs of well-known theorems are written out slowly in chalk. Can you name the theorem before the proof is finished?</p>
+    </div>
+  </div>
+  <p class="footnote">This website: my ideas and design, with the code written with help from Claude, an AI assistant.</p>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/bg/proofs.js"></script>
+</body>
+</html>

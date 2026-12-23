@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Tetris art works · Björn Martinsson</title>
+<meta name="description" content="How the Tetris background is computed: an integer program over playable tetromino tilings.">
+<meta property="og:title" content="How the Tetris art works · Björn Martinsson">
+<meta property="og:description" content="How the Tetris background is computed: an integer program over playable tetromino tilings.">
+<meta property="og:image" content="https://bjorn-martinsson.github.io/art/preview.png">
+<meta property="og:url" content="https://bjorn-martinsson.github.io/how-it-works.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body style="--accent: #d9b26a">
+<nav class="nav">
+  <a href="index.html">Home</a>
+  <a href="competitive-programming.html">Competitive programming</a>
+  <a href="math.html">Math &amp; teaching</a>
+  <a href="projects.html">Projects</a>
+  <a href="rocket-jumping.html">Rocket jumping</a>
+  <a class="gh" href="https://github.com/bjorn-martinsson/bjorn-martinsson.github.io" aria-label="Source code of this website on GitHub" title="Source code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</nav>
+<main>
+<div class="col">
+    <div class="card">
+      <p class="label">Behind the background</p>
+      <h1>How the Tetris art works</h1>
+      <p class="lede">Every picture on the home page is a real game of Tetris, and every tiling is optimal.</p>
+      <h3>The problem</h3>
+      <p>The picture is shrunk to a 10 × 20 grid, the size of a Tetris well (wide pictures get a wider well of about the same number of cells, such as 16 × 13). We want to cover the grid with about 50 tetrominoes, where each piece has a single colour, so that the result looks as much like the picture as possible.</p>
+      <p>Each piece gets the average colour of the four cells it covers. The error is the total squared colour difference (in Lab colour space, where distances match what the eye sees) between each cell and its piece's colour.</p>
+      <h3>Playable as Tetris</h3>
+      <p>Not every tiling can be played: pieces must be droppable one at a time from the top. That works exactly when no group of pieces blocks each other, that is, when the relation "piece A sits above piece B in some column" has no cycles.</p>
+      <h3>Solving it</h3>
+      <p>Every possible placement of every tetromino is a 0/1 variable. Each cell must be covered exactly once, and we minimise the total error: an exact-cover integer program, solved with HiGHS. If the optimum contains pieces that block each other, that combination is forbidden and the program is solved again. For boards of this size it takes a few seconds, and the result is proven optimal.</p>
+      <h3>Playing it</h3>
+      <p>The page picks the next piece among those that fit exactly on top of the current stack, spawns it at the top, rotates and slides it into place, and drops it.</p>
+      <p>The code is on GitHub as <a href="https://github.com/bjorn-martinsson/TetrisArt">TetrisArt</a>, which you can use to turn your own pictures into Tetris art. It was inspired by the <i>distant viewing</i> mosaics that Tim Rowett shows on Grand Illusions; more about that on the <a href="projects.html">projects page</a>.</p>
+    </div>
+  </div>
+  <p class="footnote">This website: my ideas and design, with the code written with help from Claude, an AI assistant.</p>
+</main>
+<script src="assets/site.js"></script>
+<script src="art/tilings.js"></script>
+<script src="assets/bg/tetris.js"></script>
+</body>
+</html>
