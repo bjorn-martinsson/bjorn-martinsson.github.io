@@ -1,85 +1,43 @@
-# bjorn-martinsson.github.io
+# Hej hej!
 
-Personal website. Plain HTML, CSS and JavaScript, with no framework and no build step
-(except for the Tetris pictures, see below).
+Welcome to the source code of my personal website, **[bjorn-martinsson.github.io](https://bjorn-martinsson.github.io/)**.
 
-## Look at it locally
+I'm Björn, a Swedish mathematician and competitive programmer based in Stockholm. In the competitive
+programming world I go by **pajenegod**. I love algorithms, crisp code and solving problems in Python,
+and I've spent many years coaching ICPC teams at KTH.
 
-Double-click `index.html`. Everything works straight from the folder, no server needed.
+I wanted a website that was more fun than a list of links, so every page has something going on behind
+the text:
 
-## Put it online (GitHub Pages)
+- **[Home](https://bjorn-martinsson.github.io/)**: Tetris pieces fall and slowly build famous pictures,
+  like the Mona Lisa and the Great Wave. Can you tell what it is before the name shows up?
+- **[Competitive programming](https://bjorn-martinsson.github.io/competitive-programming.html)**:
+  classic algorithms animate themselves, from merge sort and convex hull to push–relabel and
+  centroid decomposition.
+- **[Math & teaching](https://bjorn-martinsson.github.io/math.html)**: proofs of well known theorems are written out in chalk, can you guess which one?
+- **[Projects](https://bjorn-martinsson.github.io/projects.html)**: a little game where you pick
+  the right glasses for a patient until their blurry view turns sharp.
+- **[Rocket jumping](https://bjorn-martinsson.github.io/rocket-jumping.html)**: Team Fortress 2
+  rocket jump arcs fly across the screen.
 
-1. Create a public GitHub repository named exactly `bjorn-martinsson.github.io`.
-2. Push the contents of this folder to its default branch.
-3. After a minute it is live at https://bjorn-martinsson.github.io/
-   (if not, check Settings → Pages: "Deploy from a branch", branch `main`, folder `/`).
+Use the buttons in the header to pause, skip or go fullscreen and just watch.
 
-## Files
+The Tetris pictures are not AI art. Each one is the optimal solution to an optimisation problem;
+[how it works](https://bjorn-martinsson.github.io/how-it-works.html) explains it, and the code lives
+on in its own project, [TetrisArt](https://github.com/bjorn-martinsson/TetrisArt).
 
-| File | What it is |
-|---|---|
-| `index.html` | Home: intro card, Tetris background |
-| `competitive-programming.html` | Algorithm animations in the background |
-| `math.html` | Research and teaching; proofs typed out in the background |
-| `projects.html` | Eye-chart simulator (to come), Tetris art, Source engine port |
-| `rocket-jumping.html` | TF2 tools; rocket-jump arcs in the background |
-| `how-it-works.html` | Explains the Tetris optimisation |
-| `assets/site.css` | All styling. Each page sets its accent colour with `style="--accent: ..."` on `<body>` |
-| `assets/site.js` | Nav, the video-style controls (back, play/pause, forward, speed, fullscreen; keys ← → K F), background runner, shuffled playlists, "show email" button |
-| `assets/bg/*.js` | One background per page (`sight.js` is the glasses game on the projects page) |
-| `assets/sight/*.js` | Copied from PhysicsOfSight (physics, worker, pictures); copy them again to update |
-| `art/` | Tetris pictures and the generated `tilings.js` |
-| `tools/` | `build_art.py` (builds the pictures) and `tetris_solver.py` (the optimiser) |
+## Made with Claude
 
-## Still to fill in
+This website was coded with the help of Claude. The ideas, the content and the many rounds of
+feedback are mine.
 
-Everything you still need to write is marked with `class="todo"`, which shows up with an
-orange dashed outline on the page. Search the HTML files for `todo`, replace the text, and
-delete the class. In particular:
+## Running it locally
 
-- the "what work I'm looking for" line on the home page
-- Codeforces and LinkedIn links, `cv.pdf` (put the PDF in this folder), the CPython PR links
-- your email in the "show email" button: `data-u` is the part before `@` written backwards,
-  `data-d` the domain written backwards (so `you@example.com` is `data-u="uoy" data-d="moc.elpmaxe"`).
-  The address is only put together when someone clicks, which stops most scrapers.
-- papers, thesis, courses, Fancy BCheck description, Source engine link
+It's plain HTML, CSS and JavaScript with no build step, so just open `index.html` in a browser.
 
-## Adding a Tetris picture
+To add a Tetris picture, put the image in `art/`, add a line to `art/pictures.txt` and run
+`python tools/build_art.py --preview` (needs `numpy`, `scipy` and `opencv-python-headless`).
 
-1. Put the image in `art/` (public domain; crop so the subject fills the frame).
-2. Add a line to `art/pictures.txt`:  `great-wave.jpg | The Great Wave off Kanagawa, Hokusai`
-3. Run `python tools/build_art.py --preview` (needs `pip install numpy scipy opencv-python-headless`).
-4. Check `art/previews/great-wave.png`, then commit `art/` (including `art/cache/` and `art/tilings.js`).
+## License
 
-Only new or changed pictures are solved; a 10 × 20 board takes a few seconds and is proven
-optimal. The first line in `pictures.txt` always plays first; the rest are shuffled. You can
-give a picture another board size as a third column, e.g. `| 12x18`.
-
-**A second picture set** (e.g. TF2 things for the rocket jumping page): make a folder such as
-`art/rocket/` with its own images and `pictures.txt`, run `python tools/build_art.py art/rocket`,
-and on that page replace `<script src="assets/bg/trajectories.js">` with
-`<script src="art/rocket/tilings.js"></script><script src="assets/bg/tetris.js"></script>`.
-
-## Adding a background animation
-
-A background is a script that calls `startBackground(api => ({ resize() {}, frame(dt) {}, forward() {}, back() {} }))`.
-`forward()` should jump to the finished animation, and on the next press go to the next one; `back()` goes
-to the previous one (leave both out to hide the skip buttons). `api.playlist(n, first)` gives a shuffled
-order with history, with item `first` always first.
-`frame(dt)` must draw the whole canvas (`api.ctx`, size `api.width` × `api.height`) and is called
-every frame with the elapsed milliseconds. `api.free()` is the empty area right of the text and
-below the header; `api.panels(minWidth, maxCount)` splits it into side-by-side panels (more on
-wide screens); `api.label(text, x, y, alpha)` draws a caption. Pausing, hidden tabs and
-reduced-motion settings are handled by `site.js`. All backgrounds follow the same idea: the
-name of what is being shown appears only when the animation finishes. The algorithms page shows how to add scenes: see `SCENES` in
-`assets/bg/algorithms.js` (BFS, DFS, merge sort and Kruskal so far).
-
-## The glasses game (projects page)
-
-`assets/bg/sight.js` picks a patient, blurs what they look at with the real PhysicsOfSight
-simulation, and the visitor turns sphere / cylinder / axis until it is sharp. Each picture hides a
-small joke that can only be read with the right glasses (`assets/bg/sight_targets.js`; edit the
-jokes there). The first patient (Leo) is always first and has no astigmatism, so only the sphere
-dial is shown. To add a patient, add an entry to `PATIENTS`: who they are, which picture
-(`board`, `card`, `sign`, `price`, `chart`, `poster` (the Monroe / Einstein hybrid image, public domain, in `hybrid_photo.js`) or `hybrid` (a drawn one)), the distance, how much they can still
-focus (`acc`, dioptres), the pupil size, `astig`, and the range their prescription is drawn from.
+[Apache 2.0](LICENSE). If you like something here, feel free to borrow it. Tack för att du tittar förbi!
