@@ -40,4 +40,4 @@ To add a Tetris picture, put the image in `art/`, add a line to `art/pictures.tx
 
 ## License
 
-[Apache 2.0](LICENSE). If you like something here, feel free to borrow it.
+[Apache 2.0](LICENSE).
