@@ -54,8 +54,8 @@
       <label class="sight-row"><span>Sphere</span><input type="range" data-k="s" min="-6" max="6" step="0.25" value="0"><output></output></label>
       <label class="sight-row astig"><span>Cylinder</span><input type="range" data-k="c" min="-4" max="0" step="0.25" value="0"><output></output></label>
       <label class="sight-row astig"><span>Axis</span><input type="range" data-k="a" min="0" max="180" step="5" value="90"><output></output></label>
-      <p class="sight-status" aria-live="polite"></p>
-      <div class="sight-actions"><button type="button" data-act="answer">Show answer</button><button type="button" data-act="next">Next patient</button></div>`;
+      <div class="sight-actions"><button type="button" data-act="answer">Show answer</button><button type="button" data-act="next">Next patient</button></div>
+      <p class="sight-status" aria-live="polite"></p>`;
     document.body.appendChild(panel);
     const $ = s => panel.querySelector(s);
     const inputs = { s: $('[data-k="s"]'), c: $('[data-k="c"]'), a: $('[data-k="a"]') };
@@ -132,11 +132,21 @@
         st.innerHTML = `<b>Sharp!</b> You chose ${rxText(mine)}. The right glasses for ${name}: <b>${rxText(cur.answer)}</b>.${extra}<span class="sight-why">${diagnosis()}</span>`;
       } else st.textContent = '';
       panel.classList.toggle('won', cur.solved || cur.shown);
-      if (R) layout();   // the panel may have grown
+      if (R) fitPanel();   // the text may have grown: the picture stays put, the panel scrolls if needed
+    }
+
+    // when the picture turns sharp, the dials stop for a moment, so a slider that is still being
+    // dragged doesn't run past the sharp spot before you notice
+    let lockT = 0;
+    function lockDials(ms) {
+      clearTimeout(lockT);
+      for (const k in inputs) inputs[k].disabled = true;
+      panel.classList.add('locked');
+      lockT = setTimeout(() => { for (const k in inputs) inputs[k].disabled = false; panel.classList.remove('locked'); }, ms);
     }
 
     function check() {
-      if (!cur.solved && !cur.shown && isSharp()) { cur.solved = true; sharpT = 0; }
+      if (!cur.solved && !cur.shown && isSharp()) { cur.solved = true; sharpT = 0; lockDials(1500); request(0); }
       status();
     }
 
@@ -183,17 +193,31 @@
 
     /* ---------- layout: picture above, panel below, inside the free area ---------- */
     let R = null;   // where the picture goes
+    // the picture's size depends only on the dials part of the panel, never on the text that appears
+    // when a patient is solved, so the picture doesn't shrink when that text shows up
     function layout() {
       const A = api.free(), show = !api.narrow || api.full;
+      if (panel.parentNode !== api.host) api.host.appendChild(panel);   // on top of the canvas, wherever it is
       panel.classList.toggle('hidden', !show);
       const pw = Math.min(A.w, api.rem * 30);
       panel.style.width = pw + 'px';
+      const st = $('.sight-status'), mo = $('.sight-more'), moHidden = mo.hidden;
+      st.style.display = 'none'; mo.hidden = true; panel.style.maxHeight = '';
       const ph = show ? panel.offsetHeight : 0, gap = api.rem;
+      st.style.display = ''; mo.hidden = moHidden;
       const c = cur && cur.target.canvas, ar = c ? c.width / c.height : 1.5;
-      const hMax = A.h - ph - gap, w = Math.min(A.w, hMax * ar), h = w / ar;
-      R = { x: A.x + (A.w - w) / 2, y: A.y + Math.max(0, (hMax - h) / 2), w, h };
+      // leave some room under the dials for the text that appears when solved (it scrolls if longer)
+      const room = show ? Math.min(ph + api.rem * 7, Math.max(ph, A.h * 0.45)) : 0;
+      const hMax = A.h - room - gap, w = Math.min(A.w, hMax * ar), h = w / ar;
+      R = { x: A.x + (A.w - w) / 2, y: A.y + Math.max(0, (A.h - (h + gap + room)) / 2), w, h };   // picture and panel centred together
       panel.style.left = (A.x + (A.w - pw) / 2) + 'px';
       panel.style.top = (R.y + h + gap) + 'px';
+      fitPanel();
+    }
+    // the panel may grow below the picture down to the bottom of the area, and scrolls beyond that
+    function fitPanel() {
+      const A = api.free(), top = parseFloat(panel.style.top) || 0;
+      panel.style.maxHeight = Math.max(api.rem * 8, A.y + A.h - top) + 'px';
     }
 
     newPatient();
@@ -219,5 +243,5 @@
         ctx.restore();
       },
     };
-  }, { play: false, speed: false });
+  }, { play: false, speed: false, tall: true });
 })();

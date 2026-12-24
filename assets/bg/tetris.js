@@ -234,7 +234,8 @@
       cctx.fillStyle = '#0b0c0a'; cctx.fillRect(0, 0, api.width, api.height);
       if (!art.length) return;
       const a = api.free(), gap = api.rem * 3;
-      let slotH = a.h, slotW = Math.min(a.w, slotH * SLOT_ASPECT);
+      // one board: it gets the whole area, so wide pictures can use the full width
+      let slotH = a.h, slotW = MAX_WELLS === 1 ? a.w : Math.min(a.w, slotH * SLOT_ASPECT);
       let n = api.narrow ? 1 : Math.max(1, Math.min(MAX_WELLS, Math.floor((a.w + gap) / (slotW + gap))));
       // one more board fits if we make them all a little smaller (at most 20%)? then do that
       if (!api.narrow && n < MAX_WELLS) {

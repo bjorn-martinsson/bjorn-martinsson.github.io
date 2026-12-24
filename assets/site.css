@@ -24,8 +24,7 @@ a:hover { border-color: var(--accent); color: #fff; }
 /* background canvas (drawn by assets/site.js + the page's background module) */
 #bg { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
 
-/* the page lives in a centred frame, so very wide screens don't spread it out */
-.nav, main { max-width: max(86rem, 1760px); margin-left: auto; margin-right: auto; }
+/* the text is anchored to the left; on wide screens everything to the right of it is the background's */
 
 /* header: no background, so it never covers the art; the backgrounds start below it */
 .nav { position: relative; z-index: 3; display: flex; align-items: center; flex-wrap: wrap;
@@ -160,6 +159,14 @@ pre code { background: none; padding: 0; font-size: .82rem; line-height: 1.55; }
 .sight-more b { color: var(--ink); }
 .sight-panel.no-astig .astig { display: none; }
 
+/* when there is no room beside the text, the background gets a box of its own in the page */
+.stage { position: relative; max-width: 44rem; height: clamp(20rem, min(72svh, 130vw), 46rem); margin: 0 0 1.1rem;
+  border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; background: var(--bg); }
+.stage.tall { height: clamp(34rem, 92svh, 58rem); }
+.stage[hidden] { display: none; }
+.stage #bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage .sight-panel { position: absolute; }
+
 /* things still to fill in: easy to spot; remove the class when done */
 .todo { outline: 1px dashed #c9773a; outline-offset: 2px; color: #f0b27a; }
 
@@ -185,3 +192,7 @@ pre code { background: none; padding: 0; font-size: .82rem; line-height: 1.55; }
   .tiles { grid-template-columns: 1fr; }
   .phone-only { display: block; }
 }
+
+/* the glasses game: a long explanation scrolls inside the panel instead of shrinking the picture */
+.sight-panel { overflow-y: auto; overscroll-behavior: contain; }
+.sight-panel input[type=range]:disabled { opacity: 1; cursor: default; }

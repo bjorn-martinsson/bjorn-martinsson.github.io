@@ -1229,7 +1229,7 @@
 
     function inner(rect) {   // drawing area: a moderate size, centred, with room for the label underneath
       const lab = api.rem * 2.6;
-      const w = Math.min(rect.w * 0.88, api.rem * 36), h = Math.min((rect.h - lab) * 0.8, api.rem * 26);
+      const w = Math.min(rect.w * 0.9, api.rem * 54), h = Math.min((rect.h - lab) * 0.84, api.rem * 38);
       return { x: rect.x + (rect.w - w) / 2, y: rect.y + (rect.h - lab - h) / 2, w, h };
     }
     function build() { rand = seeded(p.seed); p.scene = SCENES[p.idx](inner(p.rect)); rand = Math.random; }

@@ -11,8 +11,11 @@
 // (already multiplied by the speed setting) and must draw the whole canvas. If forward/back exist,
 // the skip buttons are shown: forward should first jump to the finished animation, and on the next
 // press go to the next one; back goes to the previous one.
-// api.free() is the empty part of the screen (right of the text, below the header; the whole screen
-// in fullscreen mode or on narrow screens). api.panels() splits it into equal panels.
+// api.free() is the area to draw in. On wide screens that is the empty part of the screen right of the
+// text, below the header; in fullscreen mode the whole screen. When there is no room beside the text
+// (phones, half a screen), the canvas moves into a box of its own in the page, after the first card
+// (api.stage is then true), so it is never hidden behind the text. api.panels() splits the area into
+// equal panels. api.host is the element that holds the canvas, for any HTML a background puts on top.
 (function () {
   'use strict';
 
@@ -56,6 +59,7 @@
 
     const api = {
       canvas, ctx, width: 0, height: 0, dpr: 1, rem: 16, reducedMotion, area: null, narrow: false, full: false,
+      stage: false, host: document.body,
       free() { return api.area; },
       // split the free area into n equal panels side by side, n as large as fits (<= maxN)
       panels(minW, maxN = 1, gap = 2 * api.rem) {
@@ -108,33 +112,69 @@
     let bg = null, paused = reducedMotion, speed = 1;
     const isFull = () => document.body.classList.contains('peek');
 
+    // the box the canvas moves into when there is no room beside the text: after the first card,
+    // outside any two-column grid
+    const stageBox = document.createElement('div');
+    stageBox.className = 'stage' + (opts.tall ? ' tall' : '');
+    stageBox.hidden = true;
+    {
+      const cards = [...document.querySelectorAll('main .card')];
+      let after = cards[0];
+      if (after) {
+        const grid = after.closest('.grid'); if (grid) after = grid;
+        after.after(stageBox);
+      } else (document.querySelector('main') || document.body).appendChild(stageBox);
+    }
+    let onScreen = true;
+    if ('IntersectionObserver' in window)
+      new IntersectionObserver(es => { onScreen = es[es.length - 1].isIntersecting; }, { rootMargin: '100px' }).observe(stageBox);
+
+    // decide where the canvas goes: 'full' (fullscreen), 'side' (beside the text) or 'stage'
+    function chooseMode() {
+      if (isFull()) return 'full';
+      const content = document.querySelector('main > :not(.stage)');
+      const right = content ? content.getBoundingClientRect().right : 0;
+      const pad = Math.max(18, Math.min(64, innerWidth * 0.03));
+      const room = innerWidth - pad - (right + 2.5 * api.rem);
+      return room >= Math.max(400, innerWidth * 0.3) ? 'side' : 'stage';
+    }
+
+    function place(mode) {
+      api.stage = mode === 'stage';
+      stageBox.hidden = !api.stage;
+      const host = api.stage ? stageBox : document.body;
+      if (canvas.parentNode !== host) host.prepend(canvas);
+      api.host = host;
+    }
+
     function measure() {
-      api.rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
       const pad = Math.max(18, Math.min(64, api.width * 0.03));
-      api.full = isFull();
-      if (isFull()) {   // fullscreen: the whole screen, leaving room for the control bar
-        api.narrow = false;
+      api.full = isFull(); api.narrow = false;
+      if (api.full) {   // fullscreen: the whole screen, leaving room for the control bar
         api.area = { x: pad, y: pad, w: api.width - 2 * pad, h: api.height - 2 * pad - api.rem * 3 };
+        return;
+      }
+      if (api.stage) {   // its own box: all of it, with a small margin
+        const m = api.rem * 1.1;
+        api.area = { x: m, y: m, w: api.width - 2 * m, h: api.height - 2 * m };
         return;
       }
       const nav = document.querySelector('.nav');
       // the header scrolls with the page but the background is fixed: measure from the top of the
       // page, so a reload while scrolled down gives the same layout
       const top = (nav ? nav.getBoundingClientRect().bottom + scrollY : 0) + api.rem * 0.8;
-      const main = document.querySelector('main'), content = document.querySelector('main > *');
+      const content = document.querySelector('main > :not(.stage)');
       const right = content ? content.getBoundingClientRect().right : 0;
-      const bottom = api.height - pad;
-      const frameRight = main ? main.getBoundingClientRect().right - parseFloat(getComputedStyle(main).paddingRight) : api.width - pad;
-      let x0 = right + 2.5 * api.rem, x1 = Math.min(api.width - pad, frameRight);
-      const frameW = main ? main.getBoundingClientRect().width : api.width;
-      api.narrow = x1 - x0 < Math.max(380, frameW * 0.28);
-      if (api.narrow) { x0 = pad; x1 = api.width - pad; }
-      api.area = { x: x0, y: top, w: x1 - x0, h: Math.max(200, bottom - top) };
+      const x0 = right + 2.5 * api.rem, x1 = api.width - pad;
+      api.area = { x: x0, y: top, w: x1 - x0, h: Math.max(200, api.height - pad - top) };
     }
 
     function resize() {
+      api.rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      place(chooseMode());
       api.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      api.width = innerWidth; api.height = innerHeight;
+      if (api.stage) { api.width = stageBox.clientWidth; api.height = stageBox.clientHeight; }
+      else { api.width = innerWidth; api.height = innerHeight; }
       canvas.width = Math.round(api.width * api.dpr);
       canvas.height = Math.round(api.height * api.dpr);
       ctx.setTransform(api.dpr, 0, 0, api.dpr, 0, 0);
@@ -211,7 +251,7 @@
     let last = performance.now();
     function loop(now) {
       const dt = Math.max(0, Math.min(100, now - last)); last = now;
-      if (!paused && !document.hidden) bg.frame(dt * speed);
+      if (!paused && !document.hidden && (onScreen || !api.stage)) bg.frame(dt * speed);
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
