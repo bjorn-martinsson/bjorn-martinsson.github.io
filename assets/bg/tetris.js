@@ -7,7 +7,8 @@
   'use strict';
 
   const PACE = 1.2;          // >1 makes pieces fall slower
-  const HOLD_MS = 16000;     // how long a finished picture stays up before the board clears
+  const REVEAL_MS = 4000;    // a finished picture first stays up without its name, so you can guess
+  const HOLD_MS = 8500;      // how long a finished picture stays up in all before the board clears
   const STAGGER_MS = 9000;   // delay between the starts of side-by-side boards
   const MAX_WELLS = 1;        // raise to play several boards side by side on wide screens
   const SLOT_ASPECT = 0.72;  // width/height of one board slot (portrait pictures fit; wider ones shrink)
@@ -189,7 +190,7 @@
         } else if (this.phase === 'clear' && Math.floor(this.phaseT / 45) > this.H + 8) {
           this.load(nextPicture());
         }
-        const target = this.phase === 'done' ? 1 : 0;
+        const target = this.phase === 'done' && (this.phaseT > REVEAL_MS || api.reducedMotion) ? 1 : 0;
         this.capA += (target - this.capA) * Math.min(1, dt / 400);
       }
 

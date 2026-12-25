@@ -1,6 +1,6 @@
 // Shared behaviour for every page:
 //  - marks the current page in the nav
-//  - video-player style controls in the header: back, play/pause, forward, speed, fullscreen
+//  - video-player style controls under the animation: back, play/pause, forward, speed, fullscreen
 //    (keyboard: ← / → back and forward, K or space play/pause, F fullscreen)
 //  - the background runner: a full-screen canvas that a page's background module draws on
 //  - a shuffled playlist helper for backgrounds
@@ -112,14 +112,15 @@
     let bg = null, paused = reducedMotion, speed = 1;
     const isFull = () => document.body.classList.contains('peek');
 
-    // the box the canvas moves into when there is no room beside the text: after the first card,
-    // outside any two-column grid
+    // the box the canvas moves into when there is no room beside the text: after the first card (or the
+    // card marked data-stage-after), outside any two-column grid
+    let controls = null;   // made further down, once the background is known
     const stageBox = document.createElement('div');
     stageBox.className = 'stage' + (opts.tall ? ' tall' : '');
     stageBox.hidden = true;
     {
       const cards = [...document.querySelectorAll('main .card')];
-      let after = cards[0];
+      let after = document.querySelector('main [data-stage-after]') || cards[0];   // a page can pick the card
       if (after) {
         const grid = after.closest('.grid'); if (grid) after = grid;
         after.after(stageBox);
@@ -144,19 +145,22 @@
       stageBox.hidden = !api.stage;
       const host = api.stage ? stageBox : document.body;
       if (canvas.parentNode !== host) host.prepend(canvas);
+      if (controls && controls.parentNode !== host) host.appendChild(controls);
       api.host = host;
     }
 
     function measure() {
       const pad = Math.max(18, Math.min(64, api.width * 0.03));
       api.full = isFull(); api.narrow = false;
+      if (controls) { controls.classList.remove('dock'); controls.style.left = controls.style.top = ''; }
       if (api.full) {   // fullscreen: the whole screen, leaving room for the control bar
         api.area = { x: pad, y: pad, w: api.width - 2 * pad, h: api.height - 2 * pad - api.rem * 3 };
         return;
       }
-      if (api.stage) {   // its own box: all of it, with a small margin
+      if (api.stage) {   // its own box: all of it, with a small margin and the controls at the bottom
         const m = api.rem * 1.1;
         api.area = { x: m, y: m, w: api.width - 2 * m, h: api.height - 2 * m };
+        dock();
         return;
       }
       const nav = document.querySelector('.nav');
@@ -167,6 +171,17 @@
       const right = content ? content.getBoundingClientRect().right : 0;
       const x0 = right + 2.5 * api.rem, x1 = api.width - pad;
       api.area = { x: x0, y: top, w: x1 - x0, h: Math.max(200, api.height - pad - top) };
+      dock();
+    }
+
+    // the controls sit in a strip at the bottom of the area, centred under the animation
+    function dock() {
+      if (!controls) return;
+      const a = api.area, strip = api.rem * 3.2;
+      a.h -= strip;
+      controls.classList.add('dock');
+      controls.style.left = (a.x + a.w / 2) + 'px';
+      controls.style.top = (a.y + a.h + strip - api.rem * 2.7) + 'px';
     }
 
     function resize() {
@@ -189,7 +204,7 @@
     bg.frame(0);
 
     /* ---------- controls ---------- */
-    const controls = document.createElement('div');
+    controls = document.createElement('div');
     controls.className = 'controls';
     const mk = (html, title, onClick, cls = '') => {
       const b = document.createElement('button');
@@ -211,7 +226,7 @@
     }, 'speed');
     const fullBtn = mk(ICON.full, 'Fullscreen (F)', () => toggleFull());
     void speedBtn;
-    (document.querySelector('.nav') || document.body).appendChild(controls);
+    api.host.appendChild(controls); resize();
 
     function togglePlay() { if (!playBtn) return; paused = !paused; playBtn.innerHTML = paused ? ICON.play : ICON.pause; }
     function setFull(on) {
